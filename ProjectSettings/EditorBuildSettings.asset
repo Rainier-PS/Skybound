@@ -5,12 +5,9 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/2_NewHelicopter/MainMenu.unity
+    guid: 1ad7013782fd5eb44b08b97196951d4c
   - enabled: 1
     path: Assets/2_NewHelicopter/FreeRide.unity
     guid: ed99b7de30970ef4bac5ddee481e216d

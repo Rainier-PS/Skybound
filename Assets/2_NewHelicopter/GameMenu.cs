@@ -62,6 +62,8 @@ namespace NewHelicopter
 
         private void Start()
         {
+            EnsureCameraRig();
+
             font = Resources.GetBuiltinResource<Font>("Arial.ttf");
             if (font == null)
                 font = Font.CreateDynamicFontFromOSFont("Arial", 14);
@@ -78,6 +80,15 @@ namespace NewHelicopter
 
             if (showInfoOnStart)
                 Show(infoPanel);
+        }
+
+        private void EnsureCameraRig()
+        {
+            Camera mainCamera = Camera.main;
+            if (mainCamera == null || mainCamera.GetComponent<CameraRig>() != null)
+                return;
+
+            mainCamera.gameObject.AddComponent<CameraRig>();
         }
 
         private void Update()

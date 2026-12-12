@@ -2,16 +2,27 @@
 
 A low poly helicopter free ride for Unity, built on top of Base Helicopter Controller 1.6.
 The player flies over a hand-made island that repeats endlessly, with scattered trees,
-rocks, stumps and low poly hills.
+rocks, stumps and low poly hills. The game starts on a title screen.
 
 ## Getting started
 
 1. Open the project with Unity 2019.3.0f6.
-2. Open `Assets/2_NewHelicopter/FreeRide.unity`.
+2. Open `Assets/2_NewHelicopter/MainMenu.unity`. It is the first scene in the Build
+   Settings.
 3. Press Play.
+4. Press PLAY on the title screen to load `Assets/2_NewHelicopter/FreeRide.unity`.
+
+To test the flight scene alone, open `FreeRide.unity` and press Play.
 
 ## Features
 
+- Title screen with a short splash. The game name fades in on a black screen, holds, then
+  the main menu fades in. A click, Space, Enter or Esc skips the splash.
+- The menu has PLAY, CONTROLS and QUIT. CONTROLS opens a panel with the key list. CLOSE,
+  Esc or a click outside the panel closes it.
+- The menu is built at runtime and needs no prefabs. Name, subtitle, target scene,
+  background image, colours and timings are Inspector fields on the `Main Menu` object.
+  The background picture is `Assets/2_NewHelicopter/Resources/MenuBackground.png`.
 - Infinite map. The starting island is repeated on a 420 m grid around the player, with
   per tile rotation, prop fill and size variation, streamed in and out as the player moves.
   The center island is left untouched.
@@ -37,10 +48,14 @@ rocks, stumps and low poly hills.
 - Auto cruise with the F key: spools the engine to full power and pitches forward until
   it is cancelled with F or any pitch or altitude key. Hover, loiter and auto land also
   cancel auto cruise.
+- Four camera views with the C key: cockpit, chase, side and orbit. The chase, side
+  and orbit views zoom with the mouse wheel. Hold the right mouse button to turn and tilt
+  them. Each view starts again from its default distance and angle when you switch.
 - Corner menu with info, settings and restart, plus helicopter selection. All panels are
   built at runtime and share the look of the menu.
-- Settings for music volume, helicopter volume and the auto cruise toggle. Values are
-  stored with PlayerPrefs.
+- Settings for music volume, helicopter volume and the auto cruise toggle. The music
+  volume, the helicopter volume and the helicopter choice are stored with PlayerPrefs.
+  The auto cruise toggle starts as ON in each run and is not stored.
 - Helicopter selection between the three low poly models in the project (Heli 1, Heli 2,
   Heli 3). Only the visual model changes, the flight behavior stays the same. The choice
   is remembered.
@@ -49,6 +64,17 @@ rocks, stumps and low poly hills.
 - On-screen up and down buttons change engine power on desktop as well as on mobile.
 
 ## Controls
+
+Title screen:
+
+| Input | Action |
+| --- | --- |
+| Enter, Space, PLAY | Load the flight scene |
+| Click CONTROLS | Open the controls panel |
+| Esc, CLOSE, click outside the panel | Close the panel, or quit when no panel is open |
+| Click, Space, Enter, Esc | Skip the splash |
+
+In flight:
 
 | Input | Action |
 | --- | --- |
@@ -64,14 +90,31 @@ rocks, stumps and low poly hills.
 | I | Info panel |
 | O | Settings panel |
 | H | Helicopter selection |
+| C | Change the camera view: cockpit, chase, side, orbit |
+| Mouse wheel | Zoom the camera (chase, side, orbit) |
+| Hold right mouse button, move the mouse | Turn and tilt the camera (chase, side, orbit) |
 | Esc | Close the open panel |
 
 The on-screen arrows from the virtual joystick prefab feed the engine input, and the
 on-screen joystick feeds pitch, roll and yaw. Both work with the mouse or touch on every
 platform, next to the keys.
 
+## Scenes
+
+The Build Settings hold two scenes, in this order:
+
+1. `Assets/2_NewHelicopter/MainMenu.unity`: title screen. PLAY loads `FreeRide`.
+2. `Assets/2_NewHelicopter/FreeRide.unity`: the game.
+
+The C key on the title screen opens the controls panel. The flight scene has no button
+back to the title screen.
+
 ## Scripts in `Assets/2_NewHelicopter`
 
+- `MainMenu.cs`: splash fade, title screen, the PLAY, CONTROLS and QUIT buttons, the
+  controls panel and the scene load.
+- `CameraRig.cs`: cockpit, chase, side and orbit camera views, zoom and mouse turn.
+  `GameMenu.cs` adds it to the main camera when the flight scene starts.
 - `HelicopterController.cs`: rigidbody flight model, keyboard and virtual joystick input,
   the 0 to 30 engine limit, hover, loiter circle, auto land, auto cruise, restart pose and
   rotor handling.
