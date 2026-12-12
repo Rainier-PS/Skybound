@@ -726,7 +726,7 @@ PlayerSettings:
   apiCompatibilityLevel: 3
   cloudProjectId: 93bceb90-6546-45b4-b350-7cfea71973fa
   framebufferDepthMemorylessMode: 0
-  projectName: HeliECS
+  projectName: Skybound
   organizationId: suncubestudio
   cloudEnabled: 0
   enableNativePlatformBackendsForNewInputSystem: 0

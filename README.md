@@ -51,8 +51,10 @@ To test the flight scene alone, open `FreeRide.unity` and press Play.
 - Four camera views with the C key: cockpit, chase, side and orbit. The chase, side
   and orbit views zoom with the mouse wheel. Hold the right mouse button to turn and tilt
   them. Each view starts again from its default distance and angle when you switch.
-- Corner menu with info, settings and restart, plus helicopter selection. All panels are
-  built at runtime and share the look of the menu.
+- Corner menu with info, settings, restart and a MENU button, plus helicopter selection.
+  All panels are built at runtime and share the look of the menu.
+- Quit to the title screen from the flight with the M key or the MENU corner button. The
+  game asks first. The title screen has its own QUIT button that closes the app.
 - Settings for music volume, helicopter volume and the auto cruise toggle. The music
   volume, the helicopter volume and the helicopter choice are stored with PlayerPrefs.
   The auto cruise toggle starts as ON in each run and is not stored.
@@ -87,6 +89,7 @@ In flight:
 | L | Auto land: one press to land below |
 | F | Toggle auto cruise |
 | R | Restart at the helipad (asks first) |
+| M | Quit to the title screen (asks first) |
 | I | Info panel |
 | O | Settings panel |
 | H | Helicopter selection |
@@ -94,6 +97,7 @@ In flight:
 | Mouse wheel | Zoom the camera (chase, side, orbit) |
 | Hold right mouse button, move the mouse | Turn and tilt the camera (chase, side, orbit) |
 | Esc | Close the open panel |
+| Alt + Enter | Switch between full screen and a window |
 
 The on-screen arrows from the virtual joystick prefab feed the engine input, and the
 on-screen joystick feeds pitch, roll and yaw. Both work with the mouse or touch on every
@@ -106,8 +110,39 @@ The Build Settings hold two scenes, in this order:
 1. `Assets/2_NewHelicopter/MainMenu.unity`: title screen. PLAY loads `FreeRide`.
 2. `Assets/2_NewHelicopter/FreeRide.unity`: the game.
 
-The C key on the title screen opens the controls panel. The flight scene has no button
-back to the title screen.
+The C key on the title screen opens the controls panel. In the flight scene, the M key
+or the MENU corner button asks first, then returns to the title screen. The QUIT button
+on the title screen closes the app.
+
+## Build a playable app
+
+The app name comes from `Edit > Project Settings > Player > Product Name`, which is
+`Skybound`. A build made before a name change keeps the old name, so build again after
+you change it. The other name fields do not set the app name.
+
+Windows `.exe`:
+
+1. Open `File > Build Settings`.
+2. Select `PC, Mac & Linux Standalone`, then set `Target Platform` to `Windows` and
+   `Architecture` to `x86_64`.
+3. Click `Switch Platform`.
+4. Check that both scenes are listed and ticked, with `MainMenu` first.
+5. Click `Build`. Pick an empty folder outside the project, for example
+   `C:/Users/<you>/Desktop/SkyboundBuild`.
+6. The folder gets `Skybound.exe` and its data folder. Run the `.exe`. Keep the data
+   folder next to it. To move the game, copy the whole folder.
+
+macOS `.app`:
+
+1. On a Mac, open the project and `File > Build Settings`.
+2. Select `PC, Mac & Linux Standalone`, set `Target Platform` to `Mac OS X` and
+   `Architecture` to `x86_64`.
+3. Click `Switch Platform`, then `Build`. Pick an empty folder.
+4. The folder gets `Skybound.app`. Drag it to `Applications` to install it. macOS may
+   block an unsigned app: right click it and choose `Open`.
+
+A Windows build runs on Windows only. A macOS build needs a Mac. To ship both, build on
+both systems. The build is unsigned, so Windows SmartScreen may ask for confirmation.
 
 ## Scripts in `Assets/2_NewHelicopter`
 
@@ -120,9 +155,11 @@ back to the title screen.
   rotor handling.
 - `InfiniteMap.cs`: following ground plane, repeated island decorations, grey and green
   hill scattering and tile streaming.
-- `GameMenu.cs`: runtime built info, settings, helicopter selection and restart panels.
-- `_UIView/UI/UIViewController.cs`, `_UIView/UI/GyroscopeViewController.cs`: existing
-  flight HUD, unchanged by this build.
+- `GameMenu.cs`: runtime built info, settings, helicopter selection, restart and quit
+  to title panels.
+- `_UIView/UI/UIViewController.cs` and `_UIView/UI/GyroscopeViewController.cs`: the flight
+  HUD. Engine, height and height above the ground update every physics step. The old
+  up force line is hidden, and the HUD is safe when a reference is missing.
 
 Supporting assets live in `Assets/0_Graphics` (tree, rock and helicopter packs),
 `Assets/Plugins/SimpleInput` (virtual input) and `Assets/1_OldHelicopter` (the previous

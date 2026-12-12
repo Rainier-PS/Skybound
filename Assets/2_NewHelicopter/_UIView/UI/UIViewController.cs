@@ -21,6 +21,10 @@ namespace NewHelicopter
         {
             runtime = this;
             //CanvasGroup.alpha = 0;
+
+            // Up force is not measured any more, so hide its old line.
+            if (UpDragView != null)
+                UpDragView.gameObject.SetActive(false);
         }
 
         public void SetPlayer(Transform player)
@@ -43,6 +47,9 @@ namespace NewHelicopter
 
         private void ShowInfoPanel(bool isShow)
         {
+            if (EngineForceView == null)
+                return;
+
             EngineForceView.gameObject.SetActive(!isShow);
             /*  RestartButton.SetActive(!isShow);
                  InfoButton.SetActive(!isShow);

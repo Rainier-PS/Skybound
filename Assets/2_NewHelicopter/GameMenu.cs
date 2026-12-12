@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace NewHelicopter
@@ -23,6 +24,7 @@ namespace NewHelicopter
         public KeyCode infoKey = KeyCode.I;
         public KeyCode settingsKey = KeyCode.O;
         public KeyCode restartKey = KeyCode.R;
+        public KeyCode menuKey = KeyCode.M;
         public KeyCode closeKey = KeyCode.Escape;
 
         [Header("Startup")]
@@ -51,6 +53,7 @@ namespace NewHelicopter
         private GameObject settingsPanel;
         private GameObject selectionPanel;
         private GameObject confirmPanel;
+        private GameObject menuConfirmPanel;
 
         private Text autoCruiseLabel;
         private readonly List<Button> selectionButtons = new List<Button>();
@@ -74,6 +77,7 @@ namespace NewHelicopter
             BuildSettingsPanel();
             BuildSelectionPanel();
             BuildConfirmPanel();
+            BuildMenuConfirmPanel();
 
             LoadSettings();
             ApplySavedHelicopter();
@@ -123,6 +127,12 @@ namespace NewHelicopter
                 return;
             }
 
+            if (Input.GetKeyDown(menuKey))
+            {
+                Show(menuConfirmPanel);
+                return;
+            }
+
             if (settingsPanel != null && settingsPanel.activeSelf)
                 RefreshAutoCruiseLabel();
         }
@@ -143,6 +153,8 @@ namespace NewHelicopter
                 selectionPanel.SetActive(panel == selectionPanel);
             if (confirmPanel != null)
                 confirmPanel.SetActive(panel == confirmPanel);
+            if (menuConfirmPanel != null)
+                menuConfirmPanel.SetActive(panel == menuConfirmPanel);
             if (cornerGroup != null)
                 cornerGroup.SetActive(panel == null);
 
@@ -206,6 +218,12 @@ namespace NewHelicopter
             CloseAll();
         }
 
+        private void QuitToMenu()
+        {
+            Time.timeScale = 1f;
+            PlayerPrefs.Save();
+            SceneManager.LoadScene("MainMenu");
+        }
 
         private string ModelName(int index)
         {
@@ -450,6 +468,9 @@ namespace NewHelicopter
 
             Button restartButton = NewCornerButton("Restart Button", "RESTART", 3);
             restartButton.onClick.AddListener(delegate { Show(confirmPanel); });
+
+            Button menuButton = NewCornerButton("Menu Button", "MENU", 4);
+            menuButton.onClick.AddListener(delegate { Show(menuConfirmPanel); });
         }
 
         private Button NewCornerButton(string name, string label, int index)
@@ -486,7 +507,7 @@ namespace NewHelicopter
         private void BuildInfoPanel()
         {
             RectTransform panel;
-            infoPanel = BuildOverlay("Info Panel", 660f, 640f, out panel);
+            infoPanel = BuildOverlay("Info Panel", 660f, 740f, out panel);
 
             AddTitle(panel, "INFO");
 
@@ -499,14 +520,16 @@ namespace NewHelicopter
             AddInfoRow(panel, -345f, "L", "auto land: one press to the ground");
             AddInfoRow(panel, -385f, "F", "auto cruise: full power and forward flight");
             AddInfoRow(panel, -425f, "R", "restart the flight at the helipad");
-            AddInfoRow(panel, -465f, "H", "choose a helicopter");
-            AddInfoRow(panel, -505f, "I / O", "this info / settings");
-            AddInfoRow(panel, -545f, "ESC", "close the panel");
+            AddInfoRow(panel, -465f, "C", "change the camera view");
+            AddInfoRow(panel, -505f, "H", "choose a helicopter");
+            AddInfoRow(panel, -545f, "I / O", "this info / settings");
+            AddInfoRow(panel, -585f, "M", "quit to the title screen");
+            AddInfoRow(panel, -625f, "ESC", "close the panel");
 
             Text hint = NewText("Hint", panel,
                 "Click anywhere outside this panel to continue", 15, TextAnchor.MiddleCenter,
                 new Color(0.75f, 0.85f, 0.75f, 1f));
-            PlaceTopLeft(hint.rectTransform, 20f, -590f, 620f, 28f);
+            PlaceTopLeft(hint.rectTransform, 20f, -690f, 620f, 28f);
         }
 
         private void BuildSettingsPanel()
@@ -577,6 +600,29 @@ namespace NewHelicopter
 
             Button yesButton = NewButton(panel, "RESTART", new Color(0.24f, 0.36f, 0.22f, 0.95f));
             yesButton.onClick.AddListener(RestartFlight);
+            PlaceBottomCentre(yesButton.GetComponent<RectTransform>(), -90f, 30f, 160f, 40f);
+
+            Button noButton = NewButton(panel, "CANCEL", new Color(0.16f, 0.2f, 0.17f, 0.95f));
+            noButton.onClick.AddListener(CloseAll);
+            PlaceBottomCentre(noButton.GetComponent<RectTransform>(), 90f, 30f, 160f, 40f);
+        }
+
+        private void BuildMenuConfirmPanel()
+        {
+            RectTransform panel;
+            menuConfirmPanel = BuildOverlay("Menu Panel", 520f, 250f, out panel);
+
+            Text title = NewText("Title", panel, "RETURN TO MAIN MENU?", 24, TextAnchor.MiddleCenter,
+                new Color(0.95f, 0.98f, 0.92f, 1f));
+            PlaceTopLeft(title.rectTransform, 20f, -30f, 480f, 40f);
+
+            Text body = NewText("Body", panel,
+                "The current flight ends and the title screen opens.",
+                17, TextAnchor.MiddleCenter, new Color(0.85f, 0.92f, 0.85f, 1f));
+            PlaceTopLeft(body.rectTransform, 50f, -95f, 420f, 60f);
+
+            Button yesButton = NewButton(panel, "MAIN MENU", new Color(0.24f, 0.36f, 0.22f, 0.95f));
+            yesButton.onClick.AddListener(QuitToMenu);
             PlaceBottomCentre(yesButton.GetComponent<RectTransform>(), -90f, 30f, 160f, 40f);
 
             Button noButton = NewButton(panel, "CANCEL", new Color(0.16f, 0.2f, 0.17f, 0.95f));

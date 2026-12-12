@@ -613,19 +613,19 @@ namespace NewHelicopter
                 DustAirController.VisualizeDustGround(DistanceToGround, PointToGround);
             }
 
-            if (UIViewController.runtime.HeigthUpView != null)
-                UIViewController.runtime.HeigthUpView.text = string.Format("To Ground [ {0} ] m",
+            UIViewController view = UIViewController.runtime;
+            if (view == null)
+                return;
+
+            if (view.HeigthUpView != null)
+                view.HeigthUpView.text = string.Format("To Ground [ {0} ] m",
                     (int)DistanceToGround);
 
-            if (UIViewController.runtime.EngineForceView != null)
-                UIViewController.runtime.EngineForceView.text = string.Format("Engine [ {0} / {1} ] ", (int)EngineForce, (int)MaxEngineForce);
+            if (view.EngineForceView != null)
+                view.EngineForceView.text = string.Format("Engine [ {0} / {1} ] ", (int)EngineForce, (int)MaxEngineForce);
 
-            // if (UIViewController.runtime.UpDragView != null)
-            //     UIGameController.runtime.UpDragView.text = string.Format("Up Force [ {0} ] f",
-            //         (int)CurrentHeightForce);
-
-            if (UIViewController.runtime.HeigthView != null)
-                UIViewController.runtime.HeigthView.text = string.Format("Heigth  [ {0} ] m", (int)transform.position.y);
+            if (view.HeigthView != null)
+                view.HeigthView.text = string.Format("Height [ {0} ] m", (int)transform.position.y);
         }
 
     }

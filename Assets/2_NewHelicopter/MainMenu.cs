@@ -264,7 +264,7 @@ namespace NewHelicopter
             panelRect.anchorMin = panelRect.anchorMax = new Vector2(0.5f, 0.5f);
             panelRect.pivot = new Vector2(0.5f, 0.5f);
             panelRect.anchoredPosition = Vector2.zero;
-            panelRect.sizeDelta = new Vector2(720f, 620f);
+            panelRect.sizeDelta = new Vector2(720f, 700f);
 
             Text title = NewText("Title", panelRect, "CONTROLS", 28, TextAnchor.MiddleCenter,
                 new Color(0.95f, 0.98f, 0.92f, 1f));
@@ -281,6 +281,8 @@ namespace NewHelicopter
             AddControlRow(panelRect, -415f, "R", "restart at the helipad");
             AddControlRow(panelRect, -455f, "H", "choose a helicopter");
             AddControlRow(panelRect, -495f, "C", "camera: cockpit / chase / side / orbit");
+            AddControlRow(panelRect, -535f, "M", "quit to this menu from the flight");
+            AddControlRow(panelRect, -575f, "ESC", "close this panel");
 
             Button close = NewButton(panelRect, "CLOSE", new Color(0.13f, 0.2f, 0.15f, 0.95f), 18);
             close.onClick.AddListener(ToggleControls);
