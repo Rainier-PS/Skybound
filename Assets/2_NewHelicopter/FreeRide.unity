@@ -162,7 +162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 460668, guid: c58830211c8af3a4eaf180ce9b4b8a21, type: 3}
       propertyPath: m_RootOrder
-      value: 13
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 460668, guid: c58830211c8af3a4eaf180ce9b4b8a21, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2245,7 +2245,7 @@ Transform:
   - {fileID: 192656158}
   - {fileID: 1803939194}
   m_Father: {fileID: 0}
-  m_RootOrder: 12
+  m_RootOrder: 15
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &114800206
 MonoBehaviour:
@@ -2260,9 +2260,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isVirtualJoystick: 1
+  enginePowerRate: 0.8
   autoCruiseEnabled: 1
   autoCruiseKey: 102
   autoCruisePowerRate: 0.5
+  hoverKey: 122
+  hoverAltitudeGain: 0.35
+  hoverDamping: 0.9
+  loiterKey: 120
+  loiterRadius: 18
+  loiterSpeed: 8
+  loiterSpeedGain: 2
+  loiterAcceleration: 2
+  loiterBlendTime: 1.5
+  loiterBank: 15
+  loiterClockwise: 1
+  autoLandKey: 108
+  autoLandTouchdownSpeed: 2.5
+  autoLandFastSpeed: 14
+  autoLandSlowDownHeight: 30
+  autoLandTouchdownHeight: 0.6
+  autoLandSpeedGain: 1.5
+  restartHeight: 0.6
   HelicopterSound: {fileID: 603330062}
   HelicopterModel: {fileID: 114800204}
   MainRotorController: {fileID: 1803939198}
@@ -4577,7 +4596,7 @@ RectTransform:
   - {fileID: 482066001}
   - {fileID: 1463871001}
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -5222,7 +5241,7 @@ Transform:
   - {fileID: 217481802}
   - {fileID: 1066359783}
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &250360594 stripped
 Transform:
@@ -7715,7 +7734,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &379694566
 PrefabInstance:
@@ -12861,6 +12880,90 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 660453349}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &660860121
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8575429055994721187, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_Name
+      value: hangar-a_001 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.19850302
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.31
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 28d7d4715faa15142aa64ec87de764e4, type: 3}
 --- !u!1001 &664316614
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18204,7 +18307,7 @@ Transform:
   m_Children:
   - {fileID: 1106646755}
   m_Father: {fileID: 0}
-  m_RootOrder: 11
+  m_RootOrder: 14
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &971296435
 PrefabInstance:
@@ -18654,7 +18757,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 10
+  m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1007201453
 PrefabInstance:
@@ -20140,7 +20243,7 @@ Transform:
   - {fileID: 413298503}
   - {fileID: 2752423760614032364}
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1072598092
 MonoBehaviour:
@@ -20155,9 +20258,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isVirtualJoystick: 1
+  enginePowerRate: 0.8
   autoCruiseEnabled: 1
   autoCruiseKey: 102
   autoCruisePowerRate: 0.5
+  hoverKey: 122
+  hoverAltitudeGain: 0.35
+  hoverDamping: 0.9
+  loiterKey: 120
+  loiterRadius: 18
+  loiterSpeed: 8
+  loiterSpeedGain: 2
+  loiterAcceleration: 2
+  loiterBlendTime: 1.5
+  loiterBank: 15
+  loiterClockwise: 1
+  autoLandKey: 108
+  autoLandTouchdownSpeed: 2.5
+  autoLandFastSpeed: 14
+  autoLandSlowDownHeight: 30
+  autoLandTouchdownHeight: 0.6
+  autoLandSpeedGain: 1.5
+  restartHeight: 0.6
   HelicopterSound: {fileID: 603330062}
   HelicopterModel: {fileID: 1072598090}
   MainRotorController: {fileID: 413298506}
@@ -31213,7 +31335,7 @@ Transform:
   m_Children:
   - {fileID: 577330674}
   m_Father: {fileID: 0}
-  m_RootOrder: 8
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1672393477
 PrefabInstance:
@@ -33785,7 +33907,7 @@ Transform:
   m_Children:
   - {fileID: 1093624704}
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1805356200
 MonoBehaviour:
@@ -35842,6 +35964,90 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1919875552}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1920888988
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.295639
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156126727624470733, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6783868034557176439, guid: 7d30be2e368b38c4883436009d071421,
+        type: 3}
+      propertyPath: m_Name
+      value: hangar-a
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7d30be2e368b38c4883436009d071421, type: 3}
 --- !u!1001 &1921690781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36007,7 +36213,7 @@ Transform:
   - {fileID: 1772442701}
   - {fileID: 96626145}
   m_Father: {fileID: 0}
-  m_RootOrder: 9
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1923619537
 MonoBehaviour:
@@ -36022,9 +36228,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isVirtualJoystick: 1
+  enginePowerRate: 0.8
   autoCruiseEnabled: 1
   autoCruiseKey: 102
   autoCruisePowerRate: 0.5
+  hoverKey: 122
+  hoverAltitudeGain: 0.35
+  hoverDamping: 0.9
+  loiterKey: 120
+  loiterRadius: 18
+  loiterSpeed: 8
+  loiterSpeedGain: 2
+  loiterAcceleration: 2
+  loiterBlendTime: 1.5
+  loiterBank: 15
+  loiterClockwise: 1
+  autoLandKey: 108
+  autoLandTouchdownSpeed: 2.5
+  autoLandFastSpeed: 14
+  autoLandSlowDownHeight: 30
+  autoLandTouchdownHeight: 0.6
+  autoLandSpeedGain: 1.5
+  restartHeight: 0.6
   HelicopterSound: {fileID: 603330062}
   HelicopterModel: {fileID: 1923619535}
   MainRotorController: {fileID: 1763587955}
@@ -36636,7 +36861,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 15
+  m_RootOrder: 18
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1987203003
 MonoBehaviour:
@@ -36831,6 +37056,71 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1994692176}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1999800001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1999800002}
+  - component: {fileID: 1999800003}
+  m_Layer: 0
+  m_Name: Game Menu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1999800002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999800001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 19
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1999800003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999800001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4e2d9a17c6f45e88d3b1a2f9c7e5d40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonWidth: 96
+  buttonHeight: 28
+  buttonMargin: 16
+  buttonGap: 6
+  idleAlpha: 0.25
+  hoverAlpha: 0.85
+  infoKey: 105
+  settingsKey: 111
+  restartKey: 114
+  closeKey: 27
+  showInfoOnStart: 0
+  helicopterModels:
+  - {fileID: 100002, guid: f81aafb8004015d4b8c0add1556aee0a, type: 3}
+  - {fileID: 100002, guid: 70be9a4e4188719409d63725ea7eed85, type: 3}
+  - {fileID: 100002, guid: 17d12b7570a4eff4eaaa2562f61e7fda, type: 3}
+  helicopterNames:
+  - Heli 1
+  - Heli 2
+  - Heli 3
+  defaultHelicopter: 1
+  helicopterModelY: -0.65
+  helicopterKey: 104
 --- !u!1001 &2005173267
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37831,7 +38121,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2063112100
 PrefabInstance:
@@ -38300,7 +38590,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2099076322
 PrefabInstance:
@@ -38915,6 +39205,90 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2126229201}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2126832425
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8575429055994721187, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_Name
+      value: hangar-a_001
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.19850302
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.31
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955931115656358169, guid: 28d7d4715faa15142aa64ec87de764e4,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 28d7d4715faa15142aa64ec87de764e4, type: 3}
 --- !u!1001 &2130608589
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39481,7 +39855,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22421092, guid: bf61435cf491ea442bbeea12e848d21e, type: 3}
       propertyPath: m_RootOrder
-      value: 14
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 22421092, guid: bf61435cf491ea442bbeea12e848d21e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -39537,68 +39911,3 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bf61435cf491ea442bbeea12e848d21e, type: 3}
---- !u!1 &1999800001
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1999800002}
-  - component: {fileID: 1999800003}
-  m_Layer: 0
-  m_Name: Game Menu
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1999800002
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999800001}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 16
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1999800003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999800001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4e2d9a17c6f45e88d3b1a2f9c7e5d40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonWidth: 96
-  buttonHeight: 28
-  buttonMargin: 16
-  buttonGap: 6
-  idleAlpha: 0.25
-  hoverAlpha: 0.85
-  infoKey: 105
-  settingsKey: 111
-  restartKey: 114
-  closeKey: 27
-  showInfoOnStart: 0
-  helicopterModels:
-  - {fileID: 100002, guid: f81aafb8004015d4b8c0add1556aee0a, type: 3}
-  - {fileID: 100002, guid: 70be9a4e4188719409d63725ea7eed85, type: 3}
-  - {fileID: 100002, guid: 17d12b7570a4eff4eaaa2562f61e7fda, type: 3}
-  helicopterNames:
-  - Heli 1
-  - Heli 2
-  - Heli 3
-  defaultHelicopter: 1
-  helicopterModelY: -0.65
-  helicopterKey: 104
